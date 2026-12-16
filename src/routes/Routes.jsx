@@ -35,6 +35,7 @@ import GeoLocation from "../Layout/Pripacklab/GeoLocation/GeoLocation";
 import EventAnalytics from "../Layout/Pripacklab/EventAnalytics/EventAnalytics";
 import DeliveryPortal from "../Layout/Pripacklab/DeliveryPortal/DeliveryPortal";
 import AboutUs from "../Layout/Pripacklab/AboutUs/AboutUs";
+import AppVersion from "../Layout/Pripacklab/AppVersion/AppVersion";
 import PCustomers from "../Layout/Pripacklab/Customers/Customers";
 import PCombos from "../Layout/Pripacklab/Combos/Combos";
 import Mail from "../Layout/Pripacklab/Mail/Mail";
@@ -181,6 +182,10 @@ export const router = createBrowserRouter([
         path: "/pripacklab/aboutus",
         element: <AboutUs></AboutUs>,
         loader: ()=> fetch(`${base_url}/aboutus`),
+        },
+           {
+        path: "/pripacklab/appversion",
+        element: <AppVersion></AppVersion>,
         },
         { path: '/invoice/:orderId',
            element: <Invoice /> },

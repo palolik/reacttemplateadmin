@@ -7,7 +7,7 @@ import {
     FiGrid, FiUsers, FiMapPin, FiBox, FiShoppingCart,
     FiDollarSign, FiTrendingUp, FiMessageSquare, FiFileText,
     FiChevronDown, FiChevronLeft, FiChevronRight, FiLogOut,
-    FiSun, FiMoon, FiHeadphones, FiBarChart2, FiMail,
+    FiSun, FiMoon, FiHeadphones, FiBarChart2, FiMail, FiSmartphone,
 } from 'react-icons/fi';
 import { TbTruckDelivery } from "react-icons/tb";
 import { base_url } from '../../config/config';
@@ -185,7 +185,13 @@ const SECTIONS = [
         icon: TbTruckDelivery ,
         items: 
         [{ id: 23, name: 'Supplier List', path: '/pripacklab/suppliers' }],
-}
+},
+    {
+        id: 'mobileapps',
+        label: 'Mobile Apps',
+        icon: FiSmartphone,
+        items: [{ id: 40, name: 'App Version', path: '/pripacklab/appversion' }],
+    },
 ];
 
 const Sidebar = () => {
