@@ -7,8 +7,8 @@ import { base_url } from "../../../config/config";
 // Update prompt for the two mobile apps. Each app is loaded and saved on its
 // own (GET/PUT /app-version/:app). The staff session adds the auth header.
 const APPS = [
-  { key: "customer", label: "PripackLab app", hint: "Customer app · com.pripacklab.pripack_app" },
-  { key: "seller", label: "PripackLab Seller app", hint: "Seller / supplier app · com.pripacklab.pripack_seller" },
+  { key: "customer", label: "PripackLab app", hint: "Customer app · app.pripacklab.com" },
+  { key: "seller", label: "PripackLab Seller app", hint: "Seller / supplier app · app.pripacklab.partner" },
 ];
 
 const emptyPlatform = () => ({ latestVersion: "", latestBuild: 0, minBuild: 0, storeUrl: "" });
