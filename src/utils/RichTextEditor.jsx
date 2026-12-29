@@ -413,14 +413,19 @@ const RichTextEditor = ({ value = "", onChange, placeholder = "Write description
   }
 };
 
+  const isSafeHttpUrl = (raw) => /^https?:\/\//i.test(String(raw || "").trim());
+
   const insertImageFromURL = () => {
-    const url = prompt("Enter image URL:", "https://");
-    if (url) insertImageIntoEditor(url);
+    const url = prompt("Enter image URL (https://...):", "https://");
+    if (url && isSafeHttpUrl(url)) insertImageIntoEditor(url.trim());
   };
 
   const handleHeading  = (e) => { setActiveBlock(e.target.value); exec("formatBlock", e.target.value); };
   const handleFontSize = (e) => { setFontSize(e.target.value);    exec("fontSize",    e.target.value); };
-  const insertLink     = ()  => { const url = prompt("Enter URL:", "https://"); if (url) exec("createLink", url); };
+  const insertLink     = ()  => {
+    const url = prompt("Enter URL (https://...):", "https://");
+    if (url && isSafeHttpUrl(url)) exec("createLink", url.trim());
+  };
 
   const Btn = ({ cmd, val, title, children }) => (
     <button type="button" title={title}

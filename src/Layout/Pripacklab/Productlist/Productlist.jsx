@@ -4,6 +4,13 @@ import Swal from "sweetalert2";
 import { base_url } from "../../../config/config";
 import EditProductDrawer from "./Productedit";
 
+const sanitizeHtml = (raw = "") =>
+  String(raw)
+    .replace(/<\s*(script|iframe|object|embed|style|meta|link|base|form)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "")
+    .replace(/<\s*(script|iframe|object|embed|style|meta|link|base|form)[^>]*\/?>/gi, "")
+    .replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/(\b(?:href|src|action)\s*=\s*["']?)\s*(?:javascript|vbscript|data\s*:\s*text\/html)\s*:[^"'\s>]*/gi, "$1#");
+
 const toImageUrl = (path) => {
   if (!path) return null;
   const match = path.replace(/\\/g, "/").match(/(\/uploads\/.+)/);
@@ -149,7 +156,7 @@ const ProductDetailDrawer = ({ p, onClose }) => {
         overflow: "hidden",
       }}
       dangerouslySetInnerHTML={{
-        __html: p.productDescription
+        __html: sanitizeHtml(p.productDescription)
           .replace(/(<(p|div|br)\s*\/?>\s*)+$/gi, "")
           .replace(/<img /gi, '<img style="max-width:100%;max-height:400px;object-fit:contain;display:block;margin:8px 0;" ')
           .replace(/<h1/gi, '<h1 style="font-size:1.8em;font-weight:700;margin:8px 0;"')
@@ -186,7 +193,7 @@ const ProductRow = ({ p, onDelete, onEdit }) => {
       className="bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700 rounded-xl mb-3 overflow-hidden hover:shadow-md transition-shadow duration-200 cursor-pointer"
       onClick={() => setShowDrawer(true)}
     >
-      <div className="grid grid-cols-[150px_500px_auto_400px_100px] gap-0 items-stretch">
+      <div className="grid grid-cols-[110px_minmax(220px,1.5fr)_110px_minmax(210px,1fr)_96px] gap-0 items-stretch min-w-[780px]">
 
         {/* ── Image strip ── */}
         <div className="w-full h-full min-h-[110px] bg-gray-50 dark:bg-slate-900 relative overflow-hidden">
@@ -264,7 +271,7 @@ const ProductRow = ({ p, onDelete, onEdit }) => {
         </div>
 
         {/* ── Image thumbnails ── */}
-        <div className="px-3 py-3 flex flex-col justify-center border-l border-gray-100 dark:border-slate-700 w-[112px]">
+        <div className="px-3 py-3 flex flex-col justify-center border-l border-gray-100 dark:border-slate-700">
           <p className="text-[9px] font-bold uppercase tracking-widest text-gray-400 dark:text-slate-400 mb-1.5">Images ({images.length})</p>
           <div className="flex flex-wrap gap-1">
             {images.slice(0, 4).map((img, i) => (
@@ -302,7 +309,7 @@ const ProductRow = ({ p, onDelete, onEdit }) => {
         </div>
 
         {/* ── Actions ── */}
-        <div className="px-3 py-3 flex flex-col justify-center gap-2 border-l border-gray-100 dark:border-slate-700 w-24">
+        <div className="px-3 py-3 flex flex-col justify-center gap-2 border-l border-gray-100 dark:border-slate-700">
           <button
             onClick={e => { e.stopPropagation(); onEdit(); }}
             className="text-[11px] font-semibold bg-gray-900 text-white px-3 py-1.5 rounded-lg hover:bg-gray-700 transition text-center"
@@ -433,22 +440,25 @@ const PProductlist = () => {
         </label>
       </div>
 
-      {/* Column headers */}
-      <div className="grid  grid-cols-[150px_500px_auto_400px_100px]  gap-0 px-0 mb-2">
-        {["Image", "Product Info", "Gallery", "Variants", "Actions"].map(h => (
-          <div key={h} className="text-[9px] font-bold uppercase tracking-widest text-gray-400 dark:text-slate-400 px-4">{h}</div>
-        ))}
-      </div>
+      {/* Responsive horizontal scroll container for narrow viewports */}
+      <div className="overflow-x-auto">
+        {/* Column headers */}
+        <div className="grid grid-cols-[110px_minmax(220px,1.5fr)_110px_minmax(210px,1fr)_96px] gap-0 px-0 mb-2 min-w-[780px]">
+          {["Image", "Product Info", "Gallery", "Variants", "Actions"].map(h => (
+            <div key={h} className="text-[9px] font-bold uppercase tracking-widest text-gray-400 dark:text-slate-400 px-4">{h}</div>
+          ))}
+        </div>
 
-      {/* Rows */}
-      <div className="flex flex-col">
-        {productData.length === 0 ? (
-          <div className="text-center text-gray-400 dark:text-slate-400 py-16 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-700">
-            {loading ? "Loading products…" : "No products found."}
-          </div>
-        ) : (
-          productData.map(p => <ProductRow key={p._id} p={p} onDelete={handleDelete} onEdit={() => setEditProduct(p)} />)
-        )}
+        {/* Rows */}
+        <div className="flex flex-col">
+          {productData.length === 0 ? (
+            <div className="text-center text-gray-400 dark:text-slate-400 py-16 bg-white dark:bg-slate-900 rounded-xl border border-gray-200 dark:border-slate-700">
+              {loading ? "Loading products…" : "No products found."}
+            </div>
+          ) : (
+            productData.map(p => <ProductRow key={p._id} p={p} onDelete={handleDelete} onEdit={() => setEditProduct(p)} />)
+          )}
+        </div>
       </div>
 
       {/* Pagination */}

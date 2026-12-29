@@ -3,6 +3,21 @@ import Swal from "sweetalert2";
 import { RiCloseLargeFill } from "react-icons/ri";
 import { base_url } from "../../../config/config";
 import {FileInput,FileInputEdit} from "../../../utils/FileFields";
+
+const BannerModal = ({ title, onClose, children }) => (
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+    <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md mx-4 p-6 relative max-h-[90vh] overflow-y-auto">
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-lg font-bold text-gray-800 dark:text-slate-100">{title}</h2>
+        <button type="button" onClick={onClose} className="text-gray-400 dark:text-slate-400 hover:text-gray-600">
+          <RiCloseLargeFill />
+        </button>
+      </div>
+      {children}
+    </div>
+  </div>
+);
+
 const Banners = () => {
   const [banners, setBanners] = useState([]);
 
@@ -133,20 +148,6 @@ const Banners = () => {
     }
   };
 
-  const Modal = ({ title, onClose, children }) => (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-white dark:bg-slate-900 rounded-lg shadow-xl w-full max-w-md mx-4 p-6 relative max-h-[90vh] overflow-y-auto">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-lg font-bold text-gray-800 dark:text-slate-100">{title}</h2>
-          <button onClick={onClose} className="text-gray-400 dark:text-slate-400 hover:text-gray-600">
-            <RiCloseLargeFill />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-
   return (
     <div className="w-full">
       <div className="hdr">Banners</div>
@@ -209,7 +210,7 @@ const Banners = () => {
 
       {/* Add Modal */}
       {isAddModalOpen && (
-        <Modal title="Add Banner" onClose={() => setIsAddModalOpen(false)}>
+        <BannerModal title="Add Banner" onClose={() => setIsAddModalOpen(false)}>
           <form onSubmit={handleAddBanner} className="flex flex-col gap-3">
             <label >
               <span>Banner Name</span>
@@ -244,11 +245,11 @@ const Banners = () => {
                 className="btn flex-1 bg-gray-200 dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-gray-300 dark:hover:bg-slate-700 border-0">Cancel</button>
             </div>
           </form>
-        </Modal>
+        </BannerModal>
       )}
 
     {isEditModalOpen && (
-  <Modal title="Edit Banner" onClose={() => setIsEditModalOpen(false)}>
+  <BannerModal title="Edit Banner" onClose={() => setIsEditModalOpen(false)}>
     <form onSubmit={handleEditSubmit} className="flex flex-col gap-3">
       <label>
         <span>Banner Name</span>
@@ -292,7 +293,7 @@ const Banners = () => {
           className="btn flex-1 bg-gray-200 dark:bg-slate-800 text-gray-700 dark:text-slate-300 hover:bg-gray-300 dark:hover:bg-slate-700 border-0">Cancel</button>
       </div>
     </form>
-  </Modal>
+  </BannerModal>
 )}
     </div>
   );

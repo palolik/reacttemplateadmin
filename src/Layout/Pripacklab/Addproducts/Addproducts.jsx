@@ -200,6 +200,25 @@ const PAddproducts = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (!productData.category.trim()) {
+            Swal.fire("Validation Error", "Please select a category.", "warning");
+            return;
+        }
+        if (!productData.productName.trim()) {
+            Swal.fire("Validation Error", "Please enter a product name.", "warning");
+            return;
+        }
+        const activeVariants = variants.filter(v => v.is_active);
+        if (activeVariants.length === 0) {
+            Swal.fire("Validation Error", "Please generate at least one active variant before adding the product.", "warning");
+            return;
+        }
+        const invalidPrice = activeVariants.some(v => !Number.isFinite(Number(v.price)) || Number(v.price) <= 0);
+        if (invalidPrice) {
+            Swal.fire("Validation Error", "Every active variant must have a positive price.", "warning");
+            return;
+        }
+
         const formData = new FormData();
         formData.append('category', productData.category);
         formData.append('subCategory', productData.subCategory);
@@ -240,7 +259,8 @@ const PAddproducts = () => {
                 Swal.fire({ title: 'Product Added!', text: 'Successfully added a new product.', icon: 'success' });
                 resetForm();
             } else {
-                Swal.fire("Error!", "Failed to add product.", "error");
+                const errData = await response.json().catch(() => ({}));
+                Swal.fire("Error!", errData.message || "Failed to add product.", "error");
             }
         } catch (error) {
             console.error('Error:', error);
@@ -267,7 +287,7 @@ const PAddproducts = () => {
                         <label className="flex flex-col gap-1">
                             <span className="text-sm text-gray-500 dark:text-slate-400">Category</span>
                             <select className="flinselect" value={productData.category}
-                                onChange={e => setProductData({ ...productData, category: e.target.value })}>
+                                onChange={e => setProductData({ ...productData, category: e.target.value, subCategory: '' })}>
                                 <option value="">Select Category</option>
                                 {categories.map(c => <option key={c._id} value={c.catname}>{c.catname}</option>)}
                             </select>

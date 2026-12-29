@@ -31,9 +31,9 @@ const PCategory = () => {
   const [editHomepicFile, setEditHomepicFile] = useState(null);
 
   useEffect(() => {
-    fetch(`${base_url}/cat`)
+    fetch(`${base_url}/getcat`)
       .then((res) => res.json())
-      .then((data) => setCats(data))
+      .then((data) => setCats(Array.isArray(data) ? data : []))
       .catch((error) => console.error("Error fetching categories:", error));
   }, []);
 
@@ -69,13 +69,15 @@ const PCategory = () => {
     try {
       const response = await fetch(`${base_url}/addcat`, { method: "POST", body: formData });
       const data = await response.json();
-      if (data.insertedId) {
+      if (response.ok && data.insertedId) {
         Swal.fire("Added!", "New category added successfully!", "success");
         form.reset();
         setPagecoverFile(null);
         setHomepicFile(null);
         setIsAddModalOpen(false);
-        fetch(`${base_url}/cat`).then(r => r.json()).then(setCats);
+        fetch(`${base_url}/getcat`).then(r => r.json()).then((list) => setCats(Array.isArray(list) ? list : []));
+      } else {
+        Swal.fire("Error!", data.message || "Failed to add category.", "error");
       }
     } catch {
       Swal.fire("Error!", "Something went wrong.", "error");
@@ -101,11 +103,13 @@ const PCategory = () => {
     try {
       const response = await fetch(`${base_url}/editcat/${editCatData._id}`, { method: "PUT", body: formData });
       const data = await response.json();
-      if (data.message === "Category updated successfully") {
+      if (response.ok && data.updatedCategory) {
         Swal.fire("Updated!", "Category updated successfully!", "success").then(() => {
-          setCats(cats.map((cat) => cat._id === editCatData._id ? { ...cat, ...editCatData } : cat));
+          setCats((prev) => prev.map((cat) => cat._id === editCatData._id ? { ...cat, ...data.updatedCategory } : cat));
           setIsEditModalOpen(false);
         });
+      } else {
+        Swal.fire("Error!", data.message || "Failed to update category.", "error");
       }
     } catch {
       Swal.fire("Error!", "Something went wrong.", "error");
@@ -132,12 +136,16 @@ const PCategory = () => {
         </div>
 
         <div className="flex flex-col">
-          {cats.map((cat) => (
+          {cats.length === 0 ? (
+            <div className="py-10 text-center text-sm text-gray-400 dark:text-slate-400 bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-700 rounded-b-lg">
+              No categories added yet.
+            </div>
+          ) : cats.map((cat) => (
             <div key={cat._id} className="tabc">
               <div>{cat.catname}</div>
               <div>{cat.catnameBn || "—"}</div>
-              <div><img className="w-[100px] h-[40px] object-cover rounded" src={`${base_url}${cat.pagecover}`} alt="Cover" /></div>
-              <div><img className="w-[100px] h-[40px] object-cover rounded" src={`${base_url}${cat.homepic}`} alt="Home" /></div>
+              <div>{cat.pagecover ? <img className="w-[100px] h-[40px] object-cover rounded" src={`${base_url}${cat.pagecover}`} alt="Cover" /> : <span className="text-xs text-gray-400">—</span>}</div>
+              <div>{cat.homepic ? <img className="w-[100px] h-[40px] object-cover rounded" src={`${base_url}${cat.homepic}`} alt="Home" /> : <span className="text-xs text-gray-400">—</span>}</div>
               <div className="flex gap-1">
                 <button onClick={() => handleEdit(cat)} className="smbut">Edit</button>
                 <button onClick={() => handleDelete(cat._id)} className="smbut">Delete</button>
