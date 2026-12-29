@@ -95,8 +95,14 @@ const Dashboard = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-slate-700">
-                  {stats.recentOrders.map((order, i) => (
-                    <tr key={i} className="hover:bg-gray-50 dark:hover:bg-slate-800/60 transition-colors">
+                  {(!stats.recentOrders || stats.recentOrders.length === 0) ? (
+                    <tr>
+                      <td colSpan={6} className="py-8 text-center text-sm text-gray-400 dark:text-slate-400">
+                        No orders yet.
+                      </td>
+                    </tr>
+                  ) : stats.recentOrders.map((order, i) => (
+                    <tr key={order._id || i} className="hover:bg-gray-50 dark:hover:bg-slate-800/60 transition-colors">
                       <td className="px-1 py-1">
                         <p className="font-medium">{order.buyerName}</p>
                         <p className="text-gray-400 dark:text-slate-400 text-xs">{order.buyerEmail}</p>
@@ -105,13 +111,13 @@ const Dashboard = () => {
                         {order.cartItems?.map(ci => ci.productName).join(', ')}
                       </td>
                       <td className="px-1 py-1 font-semibold text-green-600">
-                        ${Number(order.totalPrice).toLocaleString()}
+                        ৳{Number(order.totalPrice || 0).toLocaleString()}
                       </td>
                       <td className="px-1 py-1 text-gray-500 dark:text-slate-400">{order.paymentMethod}</td>
                       <td className="px-1 py-1">
                         <span className={`px-2 py-1 rounded-full text-xs font-medium
-                      ${order.currentStatus === 'delivered' ? 'bg-green-100 text-green-700' :
-                            order.currentStatus === 'Placed' ? 'bg-blue-100 text-blue-700' :
+                      ${order.currentStatus?.toLowerCase() === 'delivered' ? 'bg-green-100 text-green-700' :
+                            order.currentStatus?.toLowerCase() === 'placed' ? 'bg-blue-100 text-blue-700' :
                               'bg-yellow-100 text-yellow-700'}`}>
                           {order.currentStatus}
                         </span>
@@ -155,34 +161,46 @@ const Dashboard = () => {
           <div className="h-[300px]">
             <SectionTitle title="Income by Category" />
             <div className="bg-white dark:bg-slate-900  shadow-md p-2">
-              <ResponsiveContainer width="100%" height={250}>
-                <BarChart data={stats.incomeByCategory} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis type="number" tickFormatter={v => `${v}৳`} />
-                  <YAxis type="category" dataKey="_id" tick={{ fontSize: 11 }} />
-                  <Tooltip cursor={false} formatter={v => `$${v.toLocaleString()}`} />
-                  <Bar dataKey="total" radius={[0, 4, 4, 0]}>
-                    {stats.incomeByCategory.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+              {(!stats.incomeByCategory || stats.incomeByCategory.length === 0) ? (
+                <div className="h-[250px] flex items-center justify-center text-sm text-gray-400 dark:text-slate-400">
+                  No income data yet.
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height={250}>
+                  <BarChart data={stats.incomeByCategory} layout="vertical">
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis type="number" tickFormatter={v => `${v}৳`} />
+                    <YAxis type="category" dataKey="_id" tick={{ fontSize: 11 }} />
+                    <Tooltip cursor={false} formatter={v => `৳${Number(v).toLocaleString()}`} />
+                    <Bar dataKey="total" radius={[0, 4, 4, 0]}>
+                      {stats.incomeByCategory.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
             </div>
           </div>
 
           <div className="h-[300px]">
             <SectionTitle title="Expenses by Category" />
             <div className="bg-white dark:bg-slate-900  shadow-md p-2">
-              <ResponsiveContainer width="100%" height={250}>
-                <BarChart data={stats.expenseByCategory} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis type="number" tickFormatter={v => `${v}৳`} />
-                  <YAxis type="category" dataKey="_id" tick={{ fontSize: 11 }} />
-                  <Tooltip cursor={false} formatter={v => `$${v.toLocaleString()}`} />
-                  <Bar dataKey="total" radius={[0, 4, 4, 0]}>
-                    {stats.expenseByCategory.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+              {(!stats.expenseByCategory || stats.expenseByCategory.length === 0) ? (
+                <div className="h-[250px] flex items-center justify-center text-sm text-gray-400 dark:text-slate-400">
+                  No expense data yet.
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height={250}>
+                  <BarChart data={stats.expenseByCategory} layout="vertical">
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis type="number" tickFormatter={v => `${v}৳`} />
+                    <YAxis type="category" dataKey="_id" tick={{ fontSize: 11 }} />
+                    <Tooltip cursor={false} formatter={v => `৳${Number(v).toLocaleString()}`} />
+                    <Bar dataKey="total" radius={[0, 4, 4, 0]}>
+                      {stats.expenseByCategory.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
             </div>
           </div>
         </div>
@@ -192,15 +210,21 @@ const Dashboard = () => {
           <div>
             <SectionTitle title="Orders by Status" />
             <div className="bg-white dark:bg-slate-900  shadow-md p-2">
-              <ResponsiveContainer width="100%" height={250}>
-                <PieChart>
-                  <Pie data={orderPieData} dataKey="value" nameKey="name"
-                    cx="50%" cy="50%" outerRadius={90} innerRadius={80} label={({ name, value }) => `${name}: ${value}`}>
-                    {orderPieData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
-                  </Pie>
-                  <Tooltip />
-                </PieChart>
-              </ResponsiveContainer>
+              {orderPieData.length === 0 ? (
+                <div className="h-[250px] flex items-center justify-center text-sm text-gray-400 dark:text-slate-400">
+                  No orders yet.
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height={250}>
+                  <PieChart>
+                    <Pie data={orderPieData} dataKey="value" nameKey="name"
+                      cx="50%" cy="50%" outerRadius={90} innerRadius={80} label={({ name, value }) => `${name}: ${value}`}>
+                      {orderPieData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+                    </Pie>
+                    <Tooltip />
+                  </PieChart>
+                </ResponsiveContainer>
+              )}
             </div>
           </div>
 

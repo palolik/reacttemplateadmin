@@ -27,6 +27,7 @@ const PAddproducts = () => {
     const [tagInput, setTagInput] = useState('');
 
     const [image, setImage] = useState([]);
+    const [imagePreviews, setImagePreviews] = useState([]);
     const [formKey, setFormKey] = useState(0);
     const [productData, setProductData] = useState({
         category: '',
@@ -158,6 +159,12 @@ const PAddproducts = () => {
 
     // ─── Images ───────────────────────────────────────────────────────────────
 
+    useEffect(() => {
+        const urls = image.map(file => URL.createObjectURL(file));
+        setImagePreviews(urls);
+        return () => urls.forEach(url => URL.revokeObjectURL(url));
+    }, [image]);
+
     const handleImageChange = (e) => {
         const files = Array.from(e.target.files);
         setImage(prev => [...prev, ...files]);
@@ -250,7 +257,7 @@ const PAddproducts = () => {
 
             <div className="flex flex-col gap-6 p-6 bg-gray-50 dark:bg-slate-900 ">
 
-            <div className="grid grid-cols-1  gap-6"   style={{ gridTemplateColumns: '20% 80%' }}>
+            <div className="grid grid-cols-1 xl:grid-cols-[320px_1fr] gap-6">
 
                 {/* ── LEFT COLUMN: Basic Info ── */}
                 <div className="flex flex-col gap-4">
@@ -398,7 +405,7 @@ const PAddproducts = () => {
                             <button
                                 type="button"
                                 onClick={generateVariants}
-                                className="btn btn-sm w-full bg-blue-600 text-white hover:bg-blue-700 border-0 mt-2"
+                                className="btn w-full min-h-0 h-auto py-2 px-3 text-xs leading-snug whitespace-normal bg-blue-600 text-white hover:bg-blue-700 border-0 mt-2"
                             >
                                 ⚡ Generate Variants ({criteria.filter(c => c.values.length > 0).reduce((acc, c) => acc * c.values.length, 1)} combinations)
                             </button>
@@ -416,13 +423,14 @@ const PAddproducts = () => {
                                 Click to select images
                             </div>
                         </label>
-                        {image.length > 0 && (
+                        {imagePreviews.length > 0 && (
                             <div className="flex flex-wrap gap-3">
-                                {image.map((img, i) => (
-                                    <div key={i} className="relative group border rounded-xl overflow-hidden w-20 h-20">
-                                        <img src={URL.createObjectURL(img)} alt="" className="w-full h-full object-cover" />
-                                        <button onClick={() => handleRemoveImage(i)}
-                                            className="absolute top-1 right-1 bg-red-500 text-white w-5 h-5 rounded-full text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition">×</button>
+                                {imagePreviews.map((url, i) => (
+                                    <div key={url} className="relative group border rounded-xl overflow-hidden w-20 h-20">
+                                        <img src={url} alt="" className="w-full h-full object-cover" />
+                                        <button type="button" onClick={() => handleRemoveImage(i)}
+                                            aria-label="Remove image"
+                                            className="absolute top-1 right-1 bg-red-500 text-white w-5 h-5 rounded-full text-xs flex items-center justify-center opacity-90 hover:opacity-100 transition">×</button>
                                     </div>
                                 ))}
                             </div>
@@ -467,14 +475,14 @@ const PAddproducts = () => {
                             {/* Header */}
                             <div
                                 className="grid gap-2 text-xs font-semibold text-gray-500 dark:text-slate-400 uppercase tracking-wide border-b pb-2"
-                                style={{ gridTemplateColumns: '26% 16% 16% 16% 16% 10%' }}
+                                style={{ gridTemplateColumns: 'minmax(140px, 2fr) repeat(4, minmax(72px, 1fr)) 56px' }}
                             >
                                 <span>Variant</span>
-                                <span>Price</span>
+                                <span title="Final selling price shown to customers">Price</span>
                                 <span>Seller Price</span>
                                 <span>Profit</span>
                                 <span>Discount</span>
-                                <span>Active</span>
+                                <span className="text-center">Active</span>
                             </div>
 
                             {/* Rows */}
@@ -483,7 +491,7 @@ const PAddproducts = () => {
                                     <div
                                         key={v.id}
                                         className={`grid gap-2 items-center py-2 border-b border-gray-50 transition-opacity ${!v.is_active ? 'opacity-40' : ''}`}
-                                             style={{ gridTemplateColumns: '26% 16% 16% 16% 16% 10%' }}
+                                        style={{ gridTemplateColumns: 'minmax(140px, 2fr) repeat(4, minmax(72px, 1fr)) 56px' }}
                                     >
                                         <span className="text-sm text-gray-700 dark:text-slate-300 font-medium truncate" title={v.label}>{v.label}</span>
 

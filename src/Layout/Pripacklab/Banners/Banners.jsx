@@ -49,6 +49,10 @@ const Banners = () => {
 
   const handleAddBanner = async (event) => {
     event.preventDefault();
+    if (!webbannerFile && !phonebannerFile) {
+      Swal.fire("Missing Image", "Please upload at least a Web Banner or Phone Banner image.", "warning");
+      return;
+    }
     const form = event.target;
     const formData = new FormData();
     formData.append("bannername", form.bannername.value.trim());
@@ -61,13 +65,15 @@ const Banners = () => {
     try {
       const response = await fetch(`${base_url}/addbanner`, { method: "POST", body: formData });
       const data = await response.json();
-      if (data.insertedId) {
+      if (response.ok && data.insertedId) {
         Swal.fire("Added!", "New banner added successfully!", "success");
         form.reset();
         setWebbannerFile(null);
         setPhonebannerFile(null);
         setIsAddModalOpen(false);
         fetchBanners();
+      } else {
+        Swal.fire("Error!", data.message || "Failed to add banner.", "error");
       }
     } catch (error) {
       console.error("Error adding banner:", error);
@@ -162,7 +168,11 @@ const Banners = () => {
         </div>
 
         <div className="flex flex-col">
-          {banners.map((banner) => (
+          {banners.length === 0 ? (
+            <div className="py-10 text-center text-sm text-gray-400 dark:text-slate-400 bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-700 rounded-b-lg">
+              No banners added yet.
+            </div>
+          ) : banners.map((banner) => (
             <div key={banner._id} className="tabc">
               <div>{banner.bannername}</div>
               <div>{banner.bannerorder}</div>

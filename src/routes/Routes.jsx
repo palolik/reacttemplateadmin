@@ -48,7 +48,6 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <Dashboard></Dashboard>,
-        loader: ()=> fetch(`${base_url}/admindashboard`),
       },
       {
         path: '/login',
@@ -142,7 +141,6 @@ export const router = createBrowserRouter([
           {
         path: "/pripacklab/dashboard",
         element: <Dashboard></Dashboard>,
-        loader: ()=> fetch(`${base_url}/admindashboard`),
         },
 
         {

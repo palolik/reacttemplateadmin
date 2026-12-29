@@ -3,7 +3,7 @@
 }
 
 .stoggle {
-    @apply absolute -right-3 top-[52px] z-20 w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 text-gray-500 dark:text-slate-300 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-gray-900 dark:hover:text-white transition-colors shadow;
+    @apply absolute right-1 top-[52px] z-20 w-6 h-6 rounded-full bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-700 text-gray-500 dark:text-slate-300 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-gray-900 dark:hover:text-white transition-colors shadow;
 }
 
 .stop {
