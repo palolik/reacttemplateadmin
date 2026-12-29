@@ -1,7 +1,7 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
 import { FiSend } from "react-icons/fi";
-import RichTextEditor from "../../../utils/PichTextEditor";
+import RichTextEditor from "../../../utils/RichTextEditor";
 import MailModal from "./MailModal";
 import { errorMessage, useSubmitGuard } from "./mailApi";
 import { MAX_RECIPIENTS, absoluteUrls, hasBody, splitAddresses, toastError, toastSuccess } from "./mailUtils";

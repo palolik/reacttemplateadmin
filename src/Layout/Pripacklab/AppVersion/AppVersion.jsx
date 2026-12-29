@@ -7,7 +7,7 @@ import { base_url } from "../../../config/config";
 // Update prompt for the two mobile apps. Each app is loaded and saved on its
 // own (GET/PUT /app-version/:app). The staff session adds the auth header.
 const APPS = [
-  { key: "customer", label: "PripackLab app", hint: "Customer app · app.pripacklab.com" },
+  { key: "customer", label: "PripackLab app", hint: "Customer app · com.pripacklab.pripack_app" },
   { key: "seller", label: "PripackLab Seller app", hint: "Seller / supplier app · app.pripacklab.partner" },
 ];
 
@@ -16,7 +16,7 @@ const emptyConfig = () => ({ enabled: false, android: emptyPlatform(), ios: empt
 
 const toInt = (value) => (value === "" ? 0 : Math.max(0, Math.trunc(Number(value)) || 0));
 
-const PlatformFields = ({ label, value, onChange }) => (
+const PlatformFields = ({ label, value, onChange, storePlaceholder }) => (
   <div className="border border-gray-200 dark:border-slate-700 rounded-lg p-4 flex-1 min-w-[280px]">
     <h4 className="font-semibold mb-3 text-gray-800 dark:text-slate-100">{label}</h4>
     <div className="flex flex-col gap-3">
@@ -55,7 +55,7 @@ const PlatformFields = ({ label, value, onChange }) => (
           className="priinput mt-1"
           value={value.storeUrl}
           onChange={(e) => onChange({ ...value, storeUrl: e.target.value })}
-          placeholder="https://play.google.com/store/apps/details?id=..."
+          placeholder={storePlaceholder}
         />
       </label>
     </div>
@@ -123,8 +123,18 @@ const AppVersionCard = ({ app }) => {
           </label>
 
           <div className="flex flex-wrap gap-4">
-            <PlatformFields label="Android" value={config.android} onChange={(android) => setConfig({ ...config, android })} />
-            <PlatformFields label="iOS" value={config.ios} onChange={(ios) => setConfig({ ...config, ios })} />
+            <PlatformFields
+              label="Android"
+              value={config.android}
+              onChange={(android) => setConfig({ ...config, android })}
+              storePlaceholder="https://play.google.com/store/apps/details?id=..."
+            />
+            <PlatformFields
+              label="iOS"
+              value={config.ios}
+              onChange={(ios) => setConfig({ ...config, ios })}
+              storePlaceholder="https://apps.apple.com/app/id..."
+            />
           </div>
 
           <div className="flex flex-col gap-3 max-w-xl">

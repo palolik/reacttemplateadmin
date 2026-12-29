@@ -85,8 +85,8 @@ const Banners = () => {
     try {
       const response = await fetch(`${base_url}/editbanner/${banner._id}`, { method: "PUT", body: formData });
       const data = await response.json();
-      if (data.message === "Category updated successfully") {
-        setBanners(banners.map((b) => b._id === banner._id ? { ...b, ...data.updatedCategory } : b));
+      if (response.ok && data.updatedBanner) {
+        setBanners(banners.map((b) => b._id === banner._id ? { ...b, ...data.updatedBanner } : b));
       }
     } catch (error) {
       console.error("Error toggling banner status:", error);
@@ -115,9 +115,9 @@ const Banners = () => {
     try {
       const response = await fetch(`${base_url}/editbanner/${editBannerData._id}`, { method: "PUT", body: formData });
       const data = await response.json();
-      if (data.message === "Category updated successfully") {
+      if (response.ok && data.updatedBanner) {
         Swal.fire("Updated!", "Banner updated successfully!", "success").then(() => {
-          setBanners(banners.map((b) => b._id === editBannerData._id ? { ...b, ...data.updatedCategory } : b));
+          setBanners(banners.map((b) => b._id === editBannerData._id ? { ...b, ...data.updatedBanner } : b));
           setIsEditModalOpen(false);
         });
       }

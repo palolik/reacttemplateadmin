@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import RichTextEditor from '../../../utils/PichTextEditor';
+import RichTextEditor from '../../../utils/RichTextEditor';
 import Swal from 'sweetalert2';
 import { base_url } from '../../../config/config';
 import { staffRequest } from '../Partners/partnerAdminApi';

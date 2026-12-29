@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
-import RichTextEditor from "../../../utils/PichTextEditor";
+import RichTextEditor from "../../../utils/RichTextEditor";
 import { base_url } from "../../../config/config";
 
 export const toImageUrl = (path) => {

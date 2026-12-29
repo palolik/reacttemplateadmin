@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { base_url } from "../../../config/config";
 import { staffRequest } from "../Partners/partnerAdminApi";
 import Swal from "sweetalert2";
-import RichTextEditor from "../../../utils/PichTextEditor";
+import RichTextEditor from "../../../utils/RichTextEditor";
 
 const PRESET_CRITERIA = ["Size", "Cut", "Color", "Material", "Quantity", "Weight"];
 

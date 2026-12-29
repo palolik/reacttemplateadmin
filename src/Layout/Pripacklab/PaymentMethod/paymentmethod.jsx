@@ -3,7 +3,7 @@ import Swal from "sweetalert2";
 import { RiCloseLargeFill } from "react-icons/ri";
 import '../../../styles/pripack.css';
 import { base_url } from "../../../config/config";
-import RichTextEditor from "../../../utils/PichTextEditor";
+import RichTextEditor from "../../../utils/RichTextEditor";
 const emptyForm = { method: "", number: "", extradetails: "" };
 
 const PaymentMethod = () => {

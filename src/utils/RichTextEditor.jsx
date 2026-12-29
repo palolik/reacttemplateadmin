@@ -2,10 +2,12 @@ import { useRef, useEffect, useState, useContext } from "react";
 import { base_url } from "../config/config";
 import { ThemeContext } from "../Layout/Provider/ThemeProvider";
 
-const RichTextEditor = ({ value = "", onChange, placeholder = "Write your task description here..." }) => {
+const RichTextEditor = ({ value = "", onChange, placeholder = "Write description here..." }) => {
   const { theme } = useContext(ThemeContext) || {};
   const themeRef      = useRef(theme);
   themeRef.current    = theme;
+  const onChangeRef   = useRef(onChange);
+  onChangeRef.current = onChange;
   const iframeRef     = useRef(null);
   const imageInputRef = useRef(null);
   const [activeBlock, setActiveBlock] = useState("p");
@@ -242,7 +244,7 @@ const RichTextEditor = ({ value = "", onChange, placeholder = "Write your task d
         }
         dragImg.classList.remove("dragging");
         dragImg = null;
-        if (onChange) onChange(getCleanHTML(d));
+        if (onChangeRef.current) onChangeRef.current(getCleanHTML(d));
       });
 
       // ── Resize ─────────────────────────────────────────────────────────────
@@ -273,7 +275,7 @@ const RichTextEditor = ({ value = "", onChange, placeholder = "Write your task d
         if (resizing) {
           resizing = false; activeHandle = null;
           updateOverlay();
-          if (onChange) onChange(getCleanHTML(d));
+          if (onChangeRef.current) onChangeRef.current(getCleanHTML(d));
         }
       });
 
@@ -311,7 +313,7 @@ const RichTextEditor = ({ value = "", onChange, placeholder = "Write your task d
     };
 
     const notifyChange = () => {
-      if (onChange) onChange(getCleanHTML(doc));
+      if (onChangeRef.current) onChangeRef.current(getCleanHTML(doc));
       syncToolbar();
     };
 
@@ -332,6 +334,16 @@ const RichTextEditor = ({ value = "", onChange, placeholder = "Write your task d
   useEffect(() => {
     iframeRef.current?.contentDocument?.documentElement.classList.toggle("dark", theme === "dark");
   }, [theme]);
+
+  // Sync external value updates (e.g. async data load or switching edited item) into the iframe.
+  useEffect(() => {
+    const doc = iframeRef.current?.contentDocument;
+    if (!doc?.body) return;
+    const nextHtml = value || "";
+    if (getCleanHTML(doc) !== nextHtml.trim()) {
+      doc.body.innerHTML = nextHtml;
+    }
+  }, [value]);
 
   function cleanEmptyNodes(body) {
     body.querySelectorAll("p, div, h1, h2, h3, h4").forEach(node => {

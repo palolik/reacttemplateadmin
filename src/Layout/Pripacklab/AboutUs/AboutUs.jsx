@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import '../../../styles/pripack.css';
 import { base_url } from "../../../config/config";
-import RichTextEditor from "../../../utils/PichTextEditor";
+import RichTextEditor from "../../../utils/RichTextEditor";
 
 const ICON_OPTIONS = ["Package", "Clock", "Shield", "Award", "Users", "MapPin"];
 

@@ -142,8 +142,8 @@ const SECTIONS = [
         label: 'Finance',
         icon: FiDollarSign,
         items: [
-            { id: 8, name: 'Income', path: '/pripacklab/Income' },
-            { id: 9, name: 'Expense', path: '/pripacklab/Expense' },
+            { id: 8, name: 'Income', path: '/pripacklab/income' },
+            { id: 9, name: 'Expense', path: '/pripacklab/expense' },
             { id: 10, name: 'Payment Methods', path: '/pripacklab/paymentmethod' },
         ],
     },
@@ -152,8 +152,8 @@ const SECTIONS = [
         label: 'Marketing',
         icon: FiTrendingUp,
         items: [
-            { id: 11, name: 'Banners', path: '/pripacklab/Banners' },
-            { id: 12, name: 'Advertisement', path: '/pripacklab/Advertisement' },
+            { id: 11, name: 'Banners', path: '/pripacklab/banners' },
+            { id: 12, name: 'Advertisement', path: '/pripacklab/advertisement' },
             { id: 13, name: 'Social Media', path: '/pripacklab/socialmedia' },
         ],
     },
@@ -184,7 +184,7 @@ const SECTIONS = [
         label: 'Suppliers',
         icon: TbTruckDelivery ,
         items: 
-        [{ id: 23, name: 'Supplier List', path: '/pripacklab/suppliers' }],
+        [{ id: 32, name: 'Supplier List', path: '/pripacklab/suppliers' }],
 },
     {
         id: 'mobileapps',
@@ -217,8 +217,9 @@ const Sidebar = () => {
 
     // Auto-expand whichever section holds the current route
     useEffect(() => {
+        const currentPath = location.pathname.toLowerCase();
         const match = SECTIONS.find((section) =>
-            section.items.some((item) => item.path === location.pathname)
+            section.items.some((item) => item.path.toLowerCase() === currentPath)
         );
         if (match) setOpenSection(match.id);
     }, [location.pathname]);
@@ -334,7 +335,7 @@ const Sidebar = () => {
                     }
 
                     const isOpen = !collapsed && openSection === section.id;
-                    const isSectionActive = section.items.some((item) => item.path === location.pathname);
+                    const isSectionActive = section.items.some((item) => item.path.toLowerCase() === location.pathname.toLowerCase());
                     const sectionCount = section.items
                         .filter((item) => ROLLUP_KEYS.includes(BADGE_KEYS[item.path]))
                         .reduce((sum, item) => sum + countFor(item.path), 0);
