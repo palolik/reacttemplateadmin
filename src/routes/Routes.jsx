@@ -136,7 +136,6 @@ export const router = createBrowserRouter([
         {
         path: "/pripacklab/support",
         element: <AdminSupport></AdminSupport>,
-        loader: ()=> fetch(`${base_url}/adminsupport`),
         },
           {
         path: "/pripacklab/dashboard",

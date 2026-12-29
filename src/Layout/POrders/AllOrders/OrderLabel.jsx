@@ -3,8 +3,10 @@ import { base_url } from "../../../config/config";
 
 const OrderLabel = () => {
   const { orderId } = useParams();
-  const previewUrl = `${base_url}/labelpdf/${orderId}?inline=true`;
-  const downloadUrl = `${base_url}/labelpdf/${orderId}`;
+  const token = localStorage.getItem("authToken") || "";
+  const tokenParam = token ? `token=${encodeURIComponent(token)}` : "";
+  const previewUrl = `${base_url}/labelpdf/${orderId}?inline=true${tokenParam ? `&${tokenParam}` : ""}`;
+  const downloadUrl = `${base_url}/labelpdf/${orderId}${tokenParam ? `?${tokenParam}` : ""}`;
 
   return (
     <div className="w-screen h-screen flex flex-col">
